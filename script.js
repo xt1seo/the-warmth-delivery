@@ -1,7 +1,10 @@
 
-(() => {
-  "use strict";
+/* ==========================================
+   THE WARMTH DELIVERY
+   Main interaction script
+   ========================================== */
 
+document.addEventListener("DOMContentLoaded", () => {
   const scenes = [...document.querySelectorAll(".scene")];
   const backBtn = document.getElementById("backBtn");
   const dotsContainer = document.getElementById("dots");
@@ -9,198 +12,510 @@
 
   let currentScene = 0;
   let soundEnabled = false;
+  let rainEnabled = false;
   let audioContext = null;
+  let rainSource = null;
+  let rainGain = null;
+  let rainFilter = null;
+  let rainTimer = null;
 
   const totalScenes = scenes.length;
 
-  // Scene navigation
-  function showScene(index) {
+  /* ==========================================
+     SCENE NAVIGATION
+     ========================================== */
+
+  function createDots() {
+    if (!dotsContainer) return;
+
+    dotsContainer.innerHTML = "";
+
+    scenes.forEach((scene, index) => {
+      const dot = document.createElement("button");
+
+      dot.className = "dot";
+      dot.type = "button";
+      dot.setAttribute("aria-label", `Go to scene ${index + 1}`);
+
+      dot.addEventListener("click", () => {
+        if (index <= currentScene) {
+          goToScene(index);
+        }
+      });
+
+      dotsContainer.appendChild(dot);
+    });
+  }
+
+  function updateNavigation() {
+    const dots = [...document.querySelectorAll(".dot")];
+
+    dots.forEach((dot, index) => {
+      dot.classList.toggle("active", index === currentScene);
+    });
+
+    if (backBtn) {
+      backBtn.disabled = currentScene === 0;
+    }
+  }
+
+  function goToScene(index) {
     if (index < 0 || index >= totalScenes) return;
 
+    scenes.forEach((scene, sceneIndex) => {
+      scene.classList.toggle("active", sceneIndex === index);
+    });
+
     currentScene = index;
-
-    scenes.forEach((scene, i) => {
-      scene.classList.toggle("active", i === index);
-    });
-
-    backBtn.disabled = index === 0;
-
-    document.querySelectorAll(".dot").forEach((dot, i) => {
-      dot.classList.toggle("active", i === index);
-    });
+    updateNavigation();
 
     window.scrollTo({
       top: 0,
       behavior: "smooth"
     });
 
-    if (soundEnabled) playTone(520, 0.12);
+    updateSiriusForScene(index);
   }
 
-  // Create navigation dots
-  scenes.forEach((_, index) => {
-    const dot = document.createElement("button");
+  function nextScene() {
+    if (currentScene < totalScenes - 1) {
+      goToScene(currentScene + 1);
+    }
+  }
 
-    dot.className = "dot";
-    dot.type = "button";
-    dot.setAttribute("aria-label", `Go to scene ${index + 1}`);
-
-    dot.addEventListener("click", () => {
-      showScene(index);
-    });
-
-    dotsContainer.appendChild(dot);
-  });
+  function previousScene() {
+    if (currentScene > 0) {
+      goToScene(currentScene - 1);
+    }
+  }
 
   document.querySelectorAll("[data-next]").forEach(button => {
-    button.addEventListener("click", () => {
-      showScene(currentScene + 1);
-    });
+    button.addEventListener("click", nextScene);
   });
 
-  backBtn.addEventListener("click", () => {
-    showScene(currentScene - 1);
-  });
+  if (backBtn) {
+    backBtn.addEventListener("click", previousScene);
+  }
 
-  // Sweater customization
+  createDots();
+  goToScene(0);
+
+  /* ==========================================
+     SWEATER CUSTOMIZER
+     ========================================== */
+
   const sweater = document.getElementById("sweater");
   const fitSelect = document.getElementById("fit");
   const charmSelect = document.getElementById("charm");
-  const charmDisplay = sweater.querySelector(".body-knit span");
+  const swatches = document.querySelectorAll(".swatch");
+  const sweaterCharm = sweater?.querySelector(".body-knit span");
 
-  document.querySelectorAll(".swatch").forEach(swatch => {
+  swatches.forEach(swatch => {
     swatch.addEventListener("click", () => {
-      document.querySelectorAll(".swatch").forEach(item => {
+      const color = swatch.dataset.color;
+
+      if (!color || !sweater) return;
+
+      sweater.style.setProperty("--sweater-color", color);
+
+      swatches.forEach(item => {
         item.classList.remove("selected");
       });
 
       swatch.classList.add("selected");
-
-      sweater.style.setProperty(
-        "--sweater-color",
-        swatch.dataset.color
-      );
-
-      if (soundEnabled) playTone(650, 0.08);
     });
   });
 
-  fitSelect.addEventListener("change", () => {
-    sweater.style.setProperty(
-      "--fit",
-      fitSelect.value
-    );
-  });
-
-  charmSelect.addEventListener("change", () => {
-    charmDisplay.textContent = charmSelect.value;
-  });
-
-  // Gift opening
-  const gift = document.getElementById("gift");
-  const revealedSweater = document.getElementById("revealedSweater");
-  const openGift = document.getElementById("openGift");
-  const continueGift = document.getElementById("continueGift");
-
-  openGift.addEventListener("click", () => {
-    gift.classList.add("open");
-
-    setTimeout(() => {
-      revealedSweater.classList.add("show");
-    }, 450);
-
-    openGift.disabled = true;
-    openGift.textContent = "Your package is open ✦";
-
-    continueGift.classList.remove("hidden");
-
-    if (soundEnabled) {
-      playTone(520, 0.15);
-      setTimeout(() => playTone(780, 0.2), 180);
-    }
-  });
-
-  // Care label flip
-  const careTag = document.getElementById("careTag");
-
-  careTag.addEventListener("click", () => {
-    careTag.classList.toggle("flipped");
-
-    if (soundEnabled) playTone(600, 0.1);
-  });
-
-  // Certificate printing
-  document.getElementById("saveCert").addEventListener("click", () => {
-    window.print();
-  });
-
-  // Replay the delivery
-  document.getElementById("replay").addEventListener("click", () => {
-    gift.classList.remove("open");
-    revealedSweater.classList.remove("show");
-
-    openGift.disabled = false;
-    openGift.innerHTML = 'Open your package <span>✧</span>';
-
-    continueGift.classList.add("hidden");
-    careTag.classList.remove("flipped");
-
-    sweater.style.setProperty("--fit", "1");
-    sweater.style.setProperty("--sweater-color", "#762b48");
-
-    fitSelect.value = "1";
-    charmSelect.value = "✦";
-    charmDisplay.textContent = "✦";
-
-    document.querySelectorAll(".swatch").forEach((item, i) => {
-      item.classList.toggle("selected", i === 0);
+  if (fitSelect && sweater) {
+    fitSelect.addEventListener("change", () => {
+      sweater.style.setProperty("--fit", fitSelect.value);
     });
+  }
 
-    showScene(0);
-  });
+  if (charmSelect && sweaterCharm) {
+    charmSelect.addEventListener("change", () => {
+      sweaterCharm.textContent = charmSelect.value;
+    });
+  }
 
-  // Optional sound effects
-  function playTone(frequency, duration) {
-    if (!soundEnabled) return;
+  /* ==========================================
+     SIRIUS DIALOGUE
+     ========================================== */
 
-    try {
-      audioContext ||= new (
-        window.AudioContext ||
-        window.webkitAudioContext
-      )();
+  const siriusLines = {
+    4: [
+      "أهلاً. أنا سيريوس. النجم المسؤول على الطلب ده، ومراقبة إنك متعملش مصيبة. آه، أنا نجم فعلًا. Sirius، لو الاسم مش مألوف بالنسبالك، فدي مشكلتك مش مشكلتي. عمومًا، أنا هنا عشان أوصّلك الهدية وأتأكد إنها وصلت سليمة. ومعلومة صغيرة: أنا مش بشتغل عندك، فبلاش أوامر كتير. أنا بعمل ده غصب عني... تقريبًا."
+    ],
+    5: [
+      "ركز معايا بقى، عشان مش هعيد الكلام مرتين. أولًا: السويتر دي تتعامل معاها باحترام وماتمدش ايدك على حاجه انا ماقلتكش تلمسها. ثانيًا: فيه حاجة مرفقة بيها، متتجاهلهاش. ثالثًا: لو ضغطت على كل حاجة عشوائي، متلومش غير نفسك. خلصنا؟ ممتاز. لأول مرة من ساعة ما بدأت الشغل، حد بيسمع الكلام. معجزة تاريخة يخواتي."
+    ],
+    6: [
+      "يلا، امسكها براحة. مش عايزين نبعتي تقرير عن سويتر اتبهدلت في أول أربع ثواني.",
+      "آه، فيه ورقة كمان. واضح إن الموضوع مش مجرد توصيل هدوم. البشر فعلًا بيحبوا يعقدوا الحاجات البسيطة.",
+      "خد وقتك في القراءة. مش مستعجل... يعني مش مستني رد فعلك ولا حاجة."
+    ],
+    7: [
+      "متنساش تقلب الورقة. مش هفضل واقف هنا أشرحلك كل حاجة، أنا نجم مش مدرس خصوصي.",
+      "حلو. أخيرًا حد بيعرف يتعامل مع ورقة من غير ما يحتاج دليل استخدام."
+    ],
+    8: [
+      "مبروك. بقيت المالك الرسمي للسويتر. شهادة معتمدة منّي شخصيًا، وده شرف مش بيحصل كل يوم."
+    ],
+    9: [
+      "أوووه، بص بص على الحلاوة دي كلها! مين الحريفة اللي عملت كل ده؟ إيه الجمدان ده؟ وبعدين إنت بتبص كده ليه؟ اعمل أي رياكشن حلو يوحّد ربنا، واخلص عشان ورايا طلبات تانية."
+    ]
+  };
 
-      if (audioContext.state === "suspended") {
-        audioContext.resume();
-      }
+  function setSiriusLine(elementId, text) {
+    const element = document.getElementById(elementId);
 
-      const oscillator = audioContext.createOscillator();
-      const gain = audioContext.createGain();
-
-      oscillator.type = "sine";
-      oscillator.frequency.value = frequency;
-
-      gain.gain.setValueAtTime(
-        0.045,
-        audioContext.currentTime
-      );
-
-      gain.gain.exponentialRampToValueAtTime(
-        0.001,
-        audioContext.currentTime + duration
-      );
-
-      oscillator.connect(gain);
-      gain.connect(audioContext.destination);
-
-      oscillator.start();
-      oscillator.stop(audioContext.currentTime + duration);
-    } catch (error) {
-      console.warn("Sound is unavailable:", error);
+    if (element) {
+      element.textContent = text;
     }
   }
 
-  soundBtn.addEventListener("click", () => {
-    soundEnabled = !soundEnabled;
+  function updateSiriusForScene(sceneIndex) {
+    if (sceneIndex === 6) {
+      setSiriusLine("pickupLine", siriusLines[6][0]);
+    }
+
+    if (sceneIndex === 7) {
+      setSiriusLine("tagLine", siriusLines[7][0]);
+    }
+  }
+
+  /* ==========================================
+     PICK UP THE SWEATER
+     ========================================== */
+
+  const pickupSweater = document.getElementById("pickupSweater");
+  const pickupNote = document.getElementById("pickupNote");
+  const pickupHint = document.getElementById("pickupHint");
+  const continuePickup = document.getElementById("continuePickup");
+
+  let sweaterPickedUp = false;
+
+  if (pickupSweater) {
+    pickupSweater.addEventListener("click", () => {
+      if (sweaterPickedUp) return;
+
+      sweaterPickedUp = true;
+
+      pickupSweater.classList.add("picked-up");
+
+      pickupSweater.innerHTML = `
+        <span class="pickup-sweater-icon">🧥</span>
+        <span class="pickup-hint">PACKAGE COLLECTED ✓</span>
+      `;
+
+      pickupSweater.style.transform = "scale(.96)";
+      pickupSweater.style.borderColor = "#d99bad";
+
+      if (pickupNote) {
+        pickupNote.classList.remove("hidden");
+      }
+
+      if (pickupHint) {
+        pickupHint.textContent =
+          "There's something attached to your sweater. Tap the note to read it.";
+      }
+
+      setSiriusLine("pickupLine", siriusLines[6][1]);
+
+      playTinySound();
+    });
+  }
+
+  /* ==========================================
+     NOTE MODAL
+     ========================================== */
+
+  const noteModal = document.getElementById("noteModal");
+  const openNote = document.getElementById("openNote");
+  const closeNote = document.getElementById("closeNote");
+
+  function showNote() {
+    if (!noteModal) return;
+
+    noteModal.classList.remove("hidden");
+    noteModal.setAttribute("aria-hidden", "false");
+
+    setSiriusLine("pickupLine", siriusLines[6][2]);
+
+    if (continuePickup) {
+      continuePickup.classList.remove("hidden");
+    }
+
+    playTinySound();
+
+    closeNote?.focus();
+  }
+
+  function hideNote() {
+    if (!noteModal) return;
+
+    noteModal.classList.add("hidden");
+    noteModal.setAttribute("aria-hidden", "true");
+
+    openNote?.focus();
+  }
+
+  if (openNote) {
+    openNote.addEventListener("click", showNote);
+  }
+
+  if (closeNote) {
+    closeNote.addEventListener("click", hideNote);
+  }
+
+  if (noteModal) {
+    noteModal.addEventListener("click", event => {
+      if (event.target === noteModal) {
+        hideNote();
+      }
+    });
+  }
+
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && noteModal && !noteModal.classList.contains("hidden")) {
+      hideNote();
+    }
+  });
+
+  /* ==========================================
+     CARE TAG
+     ========================================== */
+
+  const careTag = document.getElementById("careTag");
+
+  if (careTag) {
+    careTag.addEventListener("click", () => {
+      careTag.classList.toggle("flipped");
+
+      const flipped = careTag.classList.contains("flipped");
+
+      setSiriusLine(
+        "tagLine",
+        flipped
+          ? siriusLines[7][1]
+          : siriusLines[7][0]
+      );
+
+      playTinySound();
+    });
+  }
+
+  /* ==========================================
+     CERTIFICATE PRINT
+     ========================================== */
+
+  const saveCert = document.getElementById("saveCert");
+
+  if (saveCert) {
+    saveCert.addEventListener("click", () => {
+      window.print();
+    });
+  }
+
+  /* ==========================================
+     REPLAY
+     ========================================== */
+
+  const replay = document.getElementById("replay");
+
+  if (replay) {
+    replay.addEventListener("click", () => {
+      sweaterPickedUp = false;
+
+      if (pickupNote) {
+        pickupNote.classList.add("hidden");
+      }
+
+      if (continuePickup) {
+        continuePickup.classList.add("hidden");
+      }
+
+      if (pickupHint) {
+        pickupHint.textContent =
+          "Pick up your sweater to reveal the little note.";
+      }
+
+      if (pickupSweater) {
+        pickupSweater.innerHTML = `
+          <span class="pickup-sweater-icon">🧥</span>
+          <span class="pickup-hint">TAP TO PICK UP</span>
+        `;
+        pickupSweater.style.transform = "";
+        pickupSweater.style.borderColor = "";
+      }
+
+      if (noteModal) {
+        noteModal.classList.add("hidden");
+      }
+
+      if (careTag) {
+        careTag.classList.remove("flipped");
+      }
+
+      if (swatches.length && sweater) {
+        const firstColor = swatches[0].dataset.color;
+
+        sweater.style.setProperty("--sweater-color", firstColor);
+
+        swatches.forEach((swatch, index) => {
+          swatch.classList.toggle("selected", index === 0);
+        });
+      }
+
+      if (fitSelect && sweater) {
+        fitSelect.value = "1";
+        sweater.style.setProperty("--fit", "1");
+      }
+
+      if (charmSelect && sweaterCharm) {
+        charmSelect.value = "✦";
+        sweaterCharm.textContent = "✦";
+      }
+
+      goToScene(0);
+    });
+  }
+
+  /* ==========================================
+     AUDIO HELPERS
+     ========================================== */
+
+  function getAudioContext() {
+    if (!audioContext) {
+      const AudioContextClass =
+        window.AudioContext || window.webkitAudioContext;
+
+      if (!AudioContextClass) return null;
+
+      audioContext = new AudioContextClass();
+    }
+
+    if (audioContext.state === "suspended") {
+      audioContext.resume();
+    }
+
+    return audioContext;
+  }
+
+  function playTinySound() {
+    if (!soundEnabled) return;
+
+    const context = getAudioContext();
+
+    if (!context) return;
+
+    const oscillator = context.createOscillator();
+    const gain = context.createGain();
+
+    oscillator.type = "sine";
+    oscillator.frequency.setValueAtTime(660, context.currentTime);
+    oscillator.frequency.exponentialRampToValueAtTime(
+      880,
+      context.currentTime + .12
+    );
+
+    gain.gain.setValueAtTime(.0001, context.currentTime);
+    gain.gain.exponentialRampToValueAtTime(
+      .07,
+      context.currentTime + .02
+    );
+    gain.gain.exponentialRampToValueAtTime(
+      .0001,
+      context.currentTime + .2
+    );
+
+    oscillator.connect(gain);
+    gain.connect(context.destination);
+
+    oscillator.start();
+    oscillator.stop(context.currentTime + .21);
+  }
+
+  /* ==========================================
+     RAIN SOUND
+     ========================================== */
+
+  function createRain() {
+    const context = getAudioContext();
+
+    if (!context || rainSource) return;
+
+    const bufferSize = context.sampleRate * 2;
+    const buffer = context.createBuffer(
+      1,
+      bufferSize,
+      context.sampleRate
+    );
+
+    const data = buffer.getChannelData(0);
+
+    for (let i = 0; i < bufferSize; i++) {
+      data[i] = Math.random() * 2 - 1;
+    }
+
+    rainSource = context.createBufferSource();
+    rainSource.buffer = buffer;
+    rainSource.loop = true;
+
+    rainFilter = context.createBiquadFilter();
+    rainFilter.type = "lowpass";
+    rainFilter.frequency.value = 1100;
+
+    rainGain = context.createGain();
+    rainGain.gain.value = 0;
+
+    rainSource.connect(rainFilter);
+    rainFilter.connect(rainGain);
+    rainGain.connect(context.destination);
+
+    rainSource.start();
+
+    rainGain.gain.setTargetAtTime(
+      .09,
+      context.currentTime,
+      .5
+    );
+
+    rainEnabled = true;
+  }
+
+  function stopRain() {
+    if (!rainSource || !audioContext) return;
+
+    rainGain.gain.setTargetAtTime(
+      0,
+      audioContext.currentTime,
+      .25
+    );
+
+    const oldSource = rainSource;
+
+    window.setTimeout(() => {
+      try {
+        oldSource.stop();
+      } catch (error) {}
+
+      if (rainSource === oldSource) {
+        rainSource = null;
+        rainGain = null;
+        rainFilter = null;
+      }
+    }, 1200);
+
+    rainEnabled = false;
+  }
+
+  /* ==========================================
+     SOUND BUTTON
+     ========================================== */
+
+  function updateSoundButton() {
+    if (!soundBtn) return;
 
     soundBtn.textContent = soundEnabled
       ? "♫ Sound on"
@@ -210,12 +525,61 @@
       "aria-pressed",
       String(soundEnabled)
     );
+  }
 
-    if (soundEnabled) playTone(660, 0.15);
-  });
+  if (soundBtn) {
+    soundBtn.addEventListener("click", () => {
+      soundEnabled = !soundEnabled;
 
-  // Initial state
-  showScene(0);
+      if (soundEnabled) {
+        getAudioContext();
+        createRain();
+      } else {
+        stopRain();
+      }
 
-})();
-                            
+      updateSoundButton();
+    });
+  }
+
+  updateSoundButton();
+
+  /* ==========================================
+     OPTIONAL SPOTIFY PLAYER
+     ========================================== */
+
+  const spotifyFrame = document.getElementById("spotifyPlayer");
+
+  if (spotifyFrame) {
+    spotifyFrame.setAttribute(
+      "allow",
+      "autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+    );
+  }
+
+  /* ==========================================
+     ACCESSIBILITY
+     ========================================== */
+
+  if (noteModal) {
+    noteModal.setAttribute("aria-hidden", "true");
+  }
+
+  /* ==========================================
+     INITIAL STATE
+     ========================================== */
+
+  if (continuePickup) {
+    continuePickup.classList.add("hidden");
+  }
+
+  if (pickupNote) {
+    pickupNote.classList.add("hidden");
+  }
+
+  if (noteModal) {
+    noteModal.classList.add("hidden");
+  }
+
+  console.log("The Warmth Delivery is ready.");
+});
