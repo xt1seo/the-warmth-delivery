@@ -424,7 +424,11 @@
     <nav class="scene-nav" aria-label="Scene navigation">
       <button id="backBtn" class="nav-btn" disabled>← Back</button>
       <div id="dots" class="dots"></div>
-      <button id="soundBtn" class="nav-btn" aria-pressed="false">♫ Sound off</button>
+      <button class="nav-btn" id="soundBtn">♫ Play music</button>
+
+<audio id="backgroundMusic" loop preload="auto">
+  <source src="heather.mp3" type="audio/mpeg">
+</audio>
     </nav>
   </main>
 
