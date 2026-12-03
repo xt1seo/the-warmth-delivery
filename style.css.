@@ -1138,3 +1138,29 @@ h3 {
 
 .tag-back span {
   color
+
+/* ==========================================
+   BACKGROUND MUSIC
+   ========================================== */
+
+#backgroundMusic {
+  display: none;
+}
+
+#soundBtn {
+  border: 1px solid rgba(217,189,134,.35);
+  background: rgba(48,24,36,.9);
+  color: var(--cream);
+  transition: .25s ease;
+}
+
+#soundBtn:hover {
+  border-color: var(--purple);
+  color: var(--purple);
+  transform: translateY(-2px);
+}
+
+#soundBtn:focus-visible {
+  outline: 2px solid var(--purple);
+  outline-offset: 4px;
+}
