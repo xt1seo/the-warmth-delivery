@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -9,60 +10,133 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="sky" aria-hidden="true"><div class="stars"></div><div class="moon"></div></div>
+  <div class="sky" aria-hidden="true">
+    <div class="stars"></div>
+    <div class="moon"></div>
+  </div>
+
   <header class="topbar">
-    <a class="brand" href="#" aria-label="The Warmth Delivery home"><span class="brand-star">✦</span> THE WARMTH DELIVERY</a>
+    <a class="brand" href="#" aria-label="The Warmth Delivery home">
+      <span class="brand-star">✦</span> THE WARMTH DELIVERY
+    </a>
     <span class="order-chip">SPECIAL ORDER <b>#1203</b></span>
   </header>
 
   <main id="app" class="app-shell">
+
+    <!-- SCENE 0: WELCOME -->
     <section class="scene active" data-scene="0">
       <div class="hero-scene">
-        <div class="pixel-cloud cloud-a"></div><div class="pixel-cloud cloud-b"></div>
+        <div class="pixel-cloud cloud-a"></div>
+        <div class="pixel-cloud cloud-b"></div>
         <div class="shop-sign">✦ THE WARMTH DELIVERY ✦</div>
         <div class="shop-window"><span>✧</span><span>✦</span><span>✧</span></div>
-        <div class="mascot-wrap"><div class="mascot" aria-label="Little Star mascot">
-          <div class="halo"></div><div class="star-body">★</div><div class="mascot-face"><i></i><i></i><small>ᴗ</small></div>
-          <div class="mascot-scarf"></div>
-        </div></div>
+
+        <div class="mascot-wrap">
+          <div class="mascot" aria-label="Little Star mascot">
+            <div class="halo"></div>
+            <div class="star-body">★</div>
+            <div class="mascot-face"><i></i><i></i><small>ᴗ</small></div>
+            <div class="mascot-scarf"></div>
+          </div>
+        </div>
       </div>
+
       <p class="eyebrow">A SPECIAL DELIVERY · DECEMBER 03</p>
       <h1>Some things are<br><em>delivered differently.</em></h1>
       <p class="lead">A tiny shop. One very important package. And a star who takes her job a little too seriously.</p>
-      <button class="primary" data-next>Enter the store <span>→</span></button>
+
+      <button class="primary" data-next>
+        Enter the store <span>→</span>
+      </button>
     </section>
 
+    <!-- SCENE 1: SHOP -->
     <section class="scene" data-scene="1">
       <p class="eyebrow">WELCOME, VISITOR</p>
-      <div class="scene-heading"><h2>The little shop</h2><span class="scene-count">01 / 07</span></div>
-      <div class="shop-card">
-        <div class="shop-art"><div class="window-glow"></div><div class="door"></div><div class="mascot mini"><div class="halo"></div><div class="star-body">★</div><div class="mascot-face"><i></i><i></i><small>ᴗ</small></div></div></div>
-        <div class="speech"><b>Little Star</b><p id="shopLine">Oh! A customer! I was beginning to think I worked here alone.</p></div>
+      <div class="scene-heading">
+        <h2>The little shop</h2>
+        <span class="scene-count">01 / 09</span>
       </div>
-      <p class="body-copy">Welcome to our very exclusive delivery service. We deliver warmth, tiny surprises, and absolutely no boring parcels.</p>
+
+      <div class="shop-card">
+        <div class="shop-art">
+          <div class="window-glow"></div>
+          <div class="door"></div>
+          <div class="mascot mini">
+            <div class="halo"></div>
+            <div class="star-body">★</div>
+            <div class="mascot-face"><i></i><i></i><small>ᴗ</small></div>
+          </div>
+        </div>
+
+        <div class="speech">
+          <b>Little Star</b>
+          <p id="shopLine">Oh! A customer! I was beginning to think I worked here alone.</p>
+        </div>
+      </div>
+
+      <p class="body-copy">
+        Welcome to our very exclusive delivery service.
+        We deliver warmth, tiny surprises, and absolutely no boring parcels.
+      </p>
+
       <button class="primary" data-next>See today's order <span>→</span></button>
     </section>
 
+    <!-- SCENE 2: ORDER -->
     <section class="scene" data-scene="2">
       <p class="eyebrow">THE ORDER BOOK</p>
-      <div class="scene-heading"><h2>Order #1203</h2><span class="scene-count">02 / 07</span></div>
+      <div class="scene-heading">
+        <h2>Order #1203</h2>
+        <span class="scene-count">02 / 09</span>
+      </div>
+
       <div class="ticket">
-        <div class="ticket-top"><span>✦</span><b>WARMTH DELIVERY CO.</b><span>✦</span></div>
+        <div class="ticket-top">
+          <span>✦</span>
+          <b>WARMTH DELIVERY CO.</b>
+          <span>✦</span>
+        </div>
+
         <div class="ticket-stamp">APPROVED</div>
-        <p class="ticket-label">RECIPIENT</p><h3>Yusuf</h3>
+        <p class="ticket-label">RECIPIENT</p>
+        <h3>Youssef</h3>
+
         <div class="ticket-row"><span>Package</span><b>One special sweater</b></div>
         <div class="ticket-row"><span>Collection</span><b>December 03</b></div>
         <div class="ticket-row"><span>Priority</span><b class="pink">VERY IMPORTANT</b></div>
       </div>
-      <div class="speech"><b>Little Star</b><p>Yusuf? Hmm. This order has been marked VERY IMPORTANT. I shall act professionally. Probably.</p></div>
+
+      <div class="speech">
+        <b>Little Star</b>
+        <p>Youssef? Hmm. This order has been marked VERY IMPORTANT. I shall act professionally. Probably.</p>
+      </div>
+
       <button class="primary" data-next>Prepare the sweater <span>→</span></button>
     </section>
 
+    <!-- SCENE 3: SWEATER LAB -->
     <section class="scene" data-scene="3">
       <p class="eyebrow">THE SWEATER LAB</p>
-      <div class="scene-heading"><h2>Make it his</h2><span class="scene-count">03 / 07</span></div>
+      <div class="scene-heading">
+        <h2>Make it his</h2>
+        <span class="scene-count">03 / 09</span>
+      </div>
+
       <div class="customizer">
-        <div class="sweater-stage"><div id="sweater" class="sweater"><div class="neck"></div><div class="sleeve left"></div><div class="sleeve right"></div><div class="body-knit"><span>✦</span></div><div class="cuff c1"></div><div class="cuff c2"></div></div><p class="stage-caption">YOUR VERY OWN WARMTH EDITION</p></div>
+        <div class="sweater-stage">
+          <div id="sweater" class="sweater">
+            <div class="neck"></div>
+            <div class="sleeve left"></div>
+            <div class="sleeve right"></div>
+            <div class="body-knit"><span>✦</span></div>
+            <div class="cuff c1"></div>
+            <div class="cuff c2"></div>
+          </div>
+          <p class="stage-caption">YOUR VERY OWN WARMTH EDITION</p>
+        </div>
+
         <div class="options">
           <label>Choose a color</label>
           <div class="swatches">
@@ -71,67 +145,274 @@
             <button class="swatch" data-color="#d8c7b5" style="--swatch:#d8c7b5" aria-label="Cream"></button>
             <button class="swatch" data-color="#66527e" style="--swatch:#66527e" aria-label="Lavender"></button>
           </div>
+
           <label for="fit">Choose a fit</label>
-          <select id="fit"><option value="1">Oversized knit</option><option value=".9">Classic fit</option><option value="1.08">Extra cozy</option></select>
+          <select id="fit">
+            <option value="1">Oversized knit</option>
+            <option value=".9">Classic fit</option>
+            <option value="1.08">Extra cozy</option>
+          </select>
+
           <label for="charm">Tiny chest detail</label>
-          <select id="charm"><option value="✦">Golden star</option><option value="♡">Little heart</option><option value="☾">Moon charm</option></select>
+          <select id="charm">
+            <option value="✦">Golden star</option>
+            <option value="♡">Little heart</option>
+            <option value="☾">Moon charm</option>
+          </select>
         </div>
       </div>
-      <div class="speech"><b>Little Star</b><p>Choose carefully. This sweater has a reputation to maintain.</p></div>
+
+      <div class="speech">
+        <b>Little Star</b>
+        <p>Choose carefully. This sweater has a reputation to maintain.</p>
+      </div>
+
       <button class="primary" data-next>Design approved <span>→</span></button>
     </section>
 
+    <!-- SCENE 4: MEET SIRIUS -->
     <section class="scene" data-scene="4">
-      <p class="eyebrow">HANDLE WITH CARE</p>
-      <div class="scene-heading"><h2>A little unboxing</h2><span class="scene-count">04 / 07</span></div>
-      <div class="unbox-area">
-        <div class="glow-ring"></div>
-        <div id="gift" class="gift-box"><div class="gift-lid"><span>✦</span></div><div class="gift-base"><i></i></div><div class="ribbon"></div></div>
-        <div id="revealedSweater" class="revealed-sweater">🧥</div>
+      <p class="eyebrow">YOUR DELIVERY SUPERVISOR</p>
+      <div class="scene-heading">
+        <h2>Meet Sirius</h2>
+        <span class="scene-count">04 / 09</span>
       </div>
-      <p class="body-copy centered">A package prepared with unreasonable levels of care.</p>
-      <button id="openGift" class="primary">Open your package <span>✧</span></button>
-      <button class="text-button hidden" id="continueGift" data-next>Continue <span>→</span></button>
+
+      <div class="sirius-intro">
+        <div class="sirius-character" id="siriusIntro">
+          <div class="sirius-halo"></div>
+          <div class="sirius-star">✦</div>
+          <div class="sirius-face"><i></i><i></i><small>⌣</small></div>
+        </div>
+
+        <div class="sirius-dialogue">
+          <span class="sirius-name">SIRIUS</span>
+          <p>
+            أهلاً. أنا سيريوس.
+            النجم المسؤول عن الإشراف على الطلب ده،
+            ومراقبة إنك متعملش مصيبة في حاجة ملهاش أي ذنب.
+            <br><br>
+            آه، أنا نجم فعلًا. Sirius، لو الاسم مش مألوف بالنسبالك،
+            فدي مشكلتك مش مشكلتي.
+            <br><br>
+            عمومًا، أنا هنا عشان أوصّلك الهدية وأتأكد إنها وصلت سليمة.
+            <br><br>
+            ومعلومة صغيرة: أنا مش بشتغل عندك،
+            فبلاش أوامر كتير. أنا بعمل ده بمزاجي... تقريبًا.
+          </p>
+        </div>
+      </div>
+
+      <p class="body-copy">
+        Sirius will supervise the delivery.
+        Try not to disappoint him. He is very dramatic.
+      </p>
+
+      <button class="primary" data-next>Continue, supervisor <span>→</span></button>
     </section>
 
+    <!-- SCENE 5: SIRIUS INSTRUCTIONS -->
     <section class="scene" data-scene="5">
-      <p class="eyebrow">A VERY IMPORTANT LABEL</p>
-      <div class="scene-heading"><h2>Care instructions</h2><span class="scene-count">05 / 07</span></div>
-      <button id="careTag" class="care-tag" aria-label="Flip care label">
-        <span class="tag-front"><small>THE WARMTH DELIVERY</small><b>CARE LABEL</b><strong>✦</strong><small>DECEMBER 03 · SPECIAL EDITION</small><em>Tap to turn over</em></span>
-        <span class="tag-back"><small>OWNER: YUSUF</small><b>100% WARMTH</b><span>Wash with kindness.<br>Wear on the colder days.<br>Expiration date: never.</span><strong>♡</strong><em>Tap to turn back</em></span>
+      <p class="eyebrow">SIRIUS' VERY IMPORTANT RULES</p>
+      <div class="scene-heading">
+        <h2>Before delivery</h2>
+        <span class="scene-count">05 / 09</span>
+      </div>
+
+      <div class="sirius-dialogue-layout">
+        <div class="sirius-character small-sirius" id="siriusGuide">
+          <div class="sirius-halo"></div>
+          <div class="sirius-star">✦</div>
+          <div class="sirius-face"><i></i><i></i><small>⌣</small></div>
+        </div>
+
+        <div class="sirius-dialogue">
+          <span class="sirius-name">SIRIUS</span>
+          <p>
+            ركّز معايا بقى، عشان مش هعيد الكلام مرتين.
+            <br><br>
+            أولًا: السويتر دي تتعامل معاها باحترام.
+            ثانيًا: فيه حاجة مرفقة بيها، متتجاهلهاش.
+            ثالثًا: لو ضغطت على كل حاجة عشوائي، متلومش غير نفسك.
+            <br><br>
+            خلصنا؟ ممتاز. لأول مرة من ساعة ما بدأت الشغل،
+            حد بيسمع الكلام. إنجاز تاريخي.
+          </p>
+        </div>
+      </div>
+
+      <button class="primary" data-next>Yes, boss <span>→</span></button>
+    </section>
+
+    <!-- SCENE 6: PICK UP SWEATER -->
+    <section class="scene" data-scene="6">
+      <p class="eyebrow">YOUR PACKAGE IS READY</p>
+      <div class="scene-heading">
+        <h2>Pick it up</h2>
+        <span class="scene-count">06 / 09</span>
+      </div>
+
+      <div class="pickup-area">
+        <button id="pickupSweater" class="pickup-sweater" aria-label="Pick up the sweater">
+          <span class="pickup-sweater-icon">🧥</span>
+          <span class="pickup-hint">TAP TO PICK UP</span>
+        </button>
+
+        <div id="pickupNote" class="pickup-note hidden">
+          <button id="openNote" class="paper-note">
+            <span>✉</span>
+            <b>A little note</b>
+            <small>For Youssef</small>
+            <em>Tap to read</em>
+          </button>
+        </div>
+      </div>
+
+      <div class="sirius-dialogue-layout">
+        <div class="sirius-character small-sirius" id="siriusPickup">
+          <div class="sirius-halo"></div>
+          <div class="sirius-star">✦</div>
+          <div class="sirius-face"><i></i><i></i><small>⌣</small></div>
+        </div>
+        <div class="sirius-dialogue">
+          <span class="sirius-name">SIRIUS</span>
+          <p id="pickupLine">
+            يلا، امسكها كويس. مش ناقصة أكتب تقرير عن سويتر اتبهدلت في أول خمس دقايق.
+          </p>
+        </div>
+      </div>
+
+      <p class="body-copy centered" id="pickupHint">
+        Pick up your sweater to reveal the little note.
+      </p>
+
+      <button id="continuePickup" class="primary hidden" data-next>
+        Continue <span>→</span>
       </button>
-      <div class="speech"><b>Little Star</b><p id="tagLine">There may or may not be a tiny secret on the other side. I can neither confirm nor deny.</p></div>
+    </section>
+
+    <!-- NOTE MODAL -->
+    <div id="noteModal" class="note-modal hidden" role="dialog" aria-modal="true" aria-labelledby="noteTitle">
+      <div class="note-modal-card">
+        <button id="closeNote" class="note-close" aria-label="Close note">×</button>
+        <div class="note-paper">
+          <p class="note-date">DECEMBER 03</p>
+          <h2 id="noteTitle">A little note for you</h2>
+
+          <p id="personalNote">
+            I really wish I could've given this to you in person, but I couldn't, so I made you this instead.
+            <br><br>
+            I hope you like it and that it makes you feel warm.
+            <br><br>
+            Love you ♡
+          </p>
+
+          <p class="note-signature">— Soya ♡</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCENE 7: CARE -->
+    <section class="scene" data-scene="7">
+      <p class="eyebrow">A VERY IMPORTANT LABEL</p>
+      <div class="scene-heading">
+        <h2>Care instructions</h2>
+        <span class="scene-count">07 / 09</span>
+      </div>
+
+      <button id="careTag" class="care-tag" aria-label="Flip care label">
+        <span class="tag-front">
+          <small>THE WARMTH DELIVERY</small>
+          <b>CARE LABEL</b>
+          <strong>✦</strong>
+          <small>DECEMBER 03 · SPECIAL EDITION</small>
+          <em>Tap to turn over</em>
+        </span>
+        <span class="tag-back">
+          <small>OWNER: YOUSSEF</small>
+          <b>100% WARMTH</b>
+          <span>
+            Wash with kindness.<br>
+            Wear on the colder days.<br>
+            Expiration date: never.
+          </span>
+          <strong>♡</strong>
+          <em>Tap to turn back</em>
+        </span>
+      </button>
+
+      <div class="sirius-dialogue-layout">
+        <div class="sirius-character small-sirius">
+          <div class="sirius-halo"></div>
+          <div class="sirius-star">✦</div>
+          <div class="sirius-face"><i></i><i></i><small>⌣</small></div>
+        </div>
+        <div class="sirius-dialogue">
+          <span class="sirius-name">SIRIUS</span>
+          <p id="tagLine">
+            متنساش تقلب الورقة. مش هفضل واقف هنا أشرحلك كل حاجة، أنا نجم مش مدرس خصوصي.
+          </p>
+        </div>
+      </div>
+
       <button class="primary" data-next>Official delivery <span>→</span></button>
     </section>
 
-    <section class="scene" data-scene="6">
+    <!-- SCENE 8: CERTIFICATE -->
+    <section class="scene" data-scene="8">
       <p class="eyebrow">DELIVERY CONFIRMED</p>
-      <div class="scene-heading"><h2>Certificate of warmth</h2><span class="scene-count">06 / 07</span></div>
+      <div class="scene-heading">
+        <h2>Certificate of warmth</h2>
+        <span class="scene-count">08 / 09</span>
+      </div>
+
       <div id="certificate" class="certificate">
-        <div class="cert-stars">✦　✧　✦</div><p>THE WARMTH DELIVERY COMPANY</p><h2>CERTIFICATE<br><em>OF WARMTH</em></h2>
-        <div class="cert-rule"></div><small>THIS CERTIFIES THAT</small><h3>YUSUF</h3>
-        <p class="cert-copy">is the official owner of one very special sweater, delivered with care and a little bit of magic.</p>
-        <div class="cert-bottom"><span>DECEMBER 03</span><span class="seal">✦</span><span>ORDER #1203</span></div>
+        <div class="cert-stars">✦　✧　✦</div>
+        <p>THE WARMTH DELIVERY COMPANY</p>
+        <h2>CERTIFICATE<br><em>OF WARMTH</em></h2>
+        <div class="cert-rule"></div>
+        <small>THIS CERTIFIES THAT</small>
+        <h3>YOUSSEF</h3>
+        <p class="cert-copy">
+          is the official owner of one very special sweater,
+          delivered with care and a little bit of magic.
+        </p>
+        <div class="cert-bottom">
+          <span>DECEMBER 03</span>
+          <span class="seal">✦</span>
+          <span>ORDER #1203</span>
+        </div>
         <b class="signature">Soya ♡</b>
       </div>
+
       <button id="saveCert" class="secondary">Save / print certificate</button>
       <button class="primary" data-next>One last thing <span>→</span></button>
     </section>
 
-    <section class="scene" data-scene="7">
+    <!-- SCENE 9: FINAL LETTER -->
+    <section class="scene" data-scene="9">
       <p class="eyebrow">A NOTE FROM SOYA</p>
-      <div class="scene-heading"><h2>For you, Yusuf</h2><span class="scene-count">07 / 07</span></div>
+      <div class="scene-heading">
+        <h2>For you, Youssef</h2>
+        <span class="scene-count">09 / 09</span>
+      </div>
+
       <div class="letter-wrap">
         <div class="envelope">✉</div>
         <article class="letter">
           <p class="letter-date">DECEMBER 03</p>
-          <h3>Dear Yusuf,</h3>
-          <p id="finalLetter">I couldn't hand you a sweater in person, so I made you a little world where one could find its way to you. It's not made of wool, but it comes with all the warmth I wanted to send.</p>
+          <h3>Dear Youssef,</h3>
+
+          <p id="finalLetter">
+            I couldn't hand you a sweater in person, so I made you a little world where one could find its way to you.
+            It's not made of wool, but it comes with all the warmth I wanted to send.
+          </p>
+
           <p class="letter-end">Happy December 3rd. ♡</p>
           <p class="signature">— Soya</p>
         </article>
       </div>
+
       <p class="body-copy centered">One sweater. Infinite warmth.</p>
       <button class="secondary" id="replay">Replay the little delivery ↺</button>
     </section>
@@ -142,7 +423,9 @@
       <button id="soundBtn" class="nav-btn" aria-pressed="false">♫ Sound off</button>
     </nav>
   </main>
+
   <footer>MADE WITH WARMTH · SOYA × LITTLE STAR</footer>
+
   <script src="script.js"></script>
 </body>
 </html>
