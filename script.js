@@ -9,17 +9,64 @@ document.addEventListener("DOMContentLoaded", () => {
   const backBtn = document.getElementById("backBtn");
   const dotsContainer = document.getElementById("dots");
   const soundBtn = document.getElementById("soundBtn");
+  const music = document.getElementById("backgroundMusic");
 
   let currentScene = 0;
-  let soundEnabled = false;
-  let rainEnabled = false;
-  let audioContext = null;
-  let rainSource = null;
-  let rainGain = null;
-  let rainFilter = null;
-  let rainTimer = null;
+  let musicPlaying = false;
 
   const totalScenes = scenes.length;
+
+  /* ==========================================
+     MUSIC - HEATHER
+     ========================================== */
+
+  if (music) {
+    music.loop = true;
+    music.volume = 0.45;
+  }
+
+  function updateSoundButton() {
+    if (!soundBtn) return;
+
+    soundBtn.textContent = musicPlaying
+      ? "♫ Music on"
+      : "♫ Sound off";
+
+    soundBtn.setAttribute("aria-pressed", String(musicPlaying));
+  }
+
+  if (soundBtn) {
+    soundBtn.addEventListener("click", async () => {
+      if (!music) {
+        soundBtn.textContent = "♫ Audio not found";
+        return;
+      }
+
+      if (!musicPlaying) {
+        try {
+          await music.play();
+          musicPlaying = true;
+          updateSoundButton();
+        } catch (error) {
+          console.error("Music playback failed:", error);
+          soundBtn.textContent = "♫ Tap to retry";
+        }
+      } else {
+        music.pause();
+        musicPlaying = false;
+        updateSoundButton();
+      }
+    });
+  }
+
+  if (music) {
+    music.addEventListener("ended", () => {
+      musicPlaying = false;
+      updateSoundButton();
+    });
+  }
+
+  updateSoundButton();
 
   /* ==========================================
      SCENE NAVIGATION
@@ -182,6 +229,10 @@ document.addEventListener("DOMContentLoaded", () => {
     if (sceneIndex === 7) {
       setSiriusLine("tagLine", siriusLines[7][0]);
     }
+
+    if (sceneIndex === 9) {
+      setSiriusLine("finalSiriusLine", siriusLines[9][0]);
+    }
   }
 
   /* ==========================================
@@ -221,8 +272,6 @@ document.addEventListener("DOMContentLoaded", () => {
       }
 
       setSiriusLine("pickupLine", siriusLines[6][1]);
-
-      playTinySound();
     });
   }
 
@@ -245,8 +294,6 @@ document.addEventListener("DOMContentLoaded", () => {
     if (continuePickup) {
       continuePickup.classList.remove("hidden");
     }
-
-    playTinySound();
 
     closeNote?.focus();
   }
@@ -300,8 +347,6 @@ document.addEventListener("DOMContentLoaded", () => {
           ? siriusLines[7][1]
           : siriusLines[7][0]
       );
-
-      playTinySound();
     });
   }
 
@@ -351,6 +396,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       if (noteModal) {
         noteModal.classList.add("hidden");
+        noteModal.setAttribute("aria-hidden", "true");
       }
 
       if (careTag) {
@@ -382,192 +428,12 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   /* ==========================================
-     AUDIO HELPERS
-     ========================================== */
-
-  function getAudioContext() {
-    if (!audioContext) {
-      const AudioContextClass =
-        window.AudioContext || window.webkitAudioContext;
-
-      if (!AudioContextClass) return null;
-
-      audioContext = new AudioContextClass();
-    }
-
-    if (audioContext.state === "suspended") {
-      audioContext.resume();
-    }
-
-    return audioContext;
-  }
-
-  function playTinySound() {
-    if (!soundEnabled) return;
-
-    const context = getAudioContext();
-
-    if (!context) return;
-
-    const oscillator = context.createOscillator();
-    const gain = context.createGain();
-
-    oscillator.type = "sine";
-    oscillator.frequency.setValueAtTime(660, context.currentTime);
-    oscillator.frequency.exponentialRampToValueAtTime(
-      880,
-      context.currentTime + .12
-    );
-
-    gain.gain.setValueAtTime(.0001, context.currentTime);
-    gain.gain.exponentialRampToValueAtTime(
-      .07,
-      context.currentTime + .02
-    );
-    gain.gain.exponentialRampToValueAtTime(
-      .0001,
-      context.currentTime + .2
-    );
-
-    oscillator.connect(gain);
-    gain.connect(context.destination);
-
-    oscillator.start();
-    oscillator.stop(context.currentTime + .21);
-  }
-
-  /* ==========================================
-     RAIN SOUND
-     ========================================== */
-
-  function createRain() {
-    const context = getAudioContext();
-
-    if (!context || rainSource) return;
-
-    const bufferSize = context.sampleRate * 2;
-    const buffer = context.createBuffer(
-      1,
-      bufferSize,
-      context.sampleRate
-    );
-
-    const data = buffer.getChannelData(0);
-
-    for (let i = 0; i < bufferSize; i++) {
-      data[i] = Math.random() * 2 - 1;
-    }
-
-    rainSource = context.createBufferSource();
-    rainSource.buffer = buffer;
-    rainSource.loop = true;
-
-    rainFilter = context.createBiquadFilter();
-    rainFilter.type = "lowpass";
-    rainFilter.frequency.value = 1100;
-
-    rainGain = context.createGain();
-    rainGain.gain.value = 0;
-
-    rainSource.connect(rainFilter);
-    rainFilter.connect(rainGain);
-    rainGain.connect(context.destination);
-
-    rainSource.start();
-
-    rainGain.gain.setTargetAtTime(
-      .09,
-      context.currentTime,
-      .5
-    );
-
-    rainEnabled = true;
-  }
-
-  function stopRain() {
-    if (!rainSource || !audioContext) return;
-
-    rainGain.gain.setTargetAtTime(
-      0,
-      audioContext.currentTime,
-      .25
-    );
-
-    const oldSource = rainSource;
-
-    window.setTimeout(() => {
-      try {
-        oldSource.stop();
-      } catch (error) {}
-
-      if (rainSource === oldSource) {
-        rainSource = null;
-        rainGain = null;
-        rainFilter = null;
-      }
-    }, 1200);
-
-    rainEnabled = false;
-  }
-
-  /* ==========================================
-     SOUND BUTTON
-     ========================================== */
-
-  function updateSoundButton() {
-    if (!soundBtn) return;
-
-    soundBtn.textContent = soundEnabled
-      ? "♫ Sound on"
-      : "♫ Sound off";
-
-    soundBtn.setAttribute(
-      "aria-pressed",
-      String(soundEnabled)
-    );
-  }
-
-  if (soundBtn) {
-    soundBtn.addEventListener("click", () => {
-      soundEnabled = !soundEnabled;
-
-      if (soundEnabled) {
-        getAudioContext();
-        createRain();
-      } else {
-        stopRain();
-      }
-
-      updateSoundButton();
-    });
-  }
-
-  updateSoundButton();
-
-  /* ==========================================
-     OPTIONAL SPOTIFY PLAYER
-     ========================================== */
-
-  const spotifyFrame = document.getElementById("spotifyPlayer");
-
-  if (spotifyFrame) {
-    spotifyFrame.setAttribute(
-      "allow",
-      "autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-    );
-  }
-
-  /* ==========================================
      ACCESSIBILITY
      ========================================== */
 
   if (noteModal) {
     noteModal.setAttribute("aria-hidden", "true");
   }
-
-  /* ==========================================
-     INITIAL STATE
-     ========================================== */
 
   if (continuePickup) {
     continuePickup.classList.add("hidden");
