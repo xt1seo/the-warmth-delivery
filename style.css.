@@ -1155,12 +1155,12 @@ h3 {
 }
 
 #soundBtn:hover {
-  border-color: var(--purple);
-  color: var(--purple);
+  border-color: var(--pink);
+  color: var(--pink);
   transform: translateY(-2px);
 }
 
 #soundBtn:focus-visible {
-  outline: 2px solid var(--purple);
+  outline: 2px solid var(--pink);
   outline-offset: 4px;
 }
